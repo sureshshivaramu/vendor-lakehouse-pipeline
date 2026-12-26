@@ -8,7 +8,7 @@ resources:
       tasks:
         - task_key: bronze_ingestion_
           notebook_task:
-            notebook_path: ./bronze/b
+            notebook_path: ./bronze/bronze_ingestion.ipynb
       max_concurrent_runs: 1
 
 targets:
