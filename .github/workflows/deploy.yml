@@ -1,0 +1,26 @@
+# The name shown in the Actions tab
+name: Deploy bundle
+
+# When it runs: every push to main, which includes a merged PR
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # The job's name
+  deploy:
+    # A fresh Linux machine from GitHub
+    runs-on: ubuntu-latest
+    steps:
+      # Pulls your repo onto that machine
+      - uses: actions/checkout@v4
+
+      # Installs the Databricks CLI
+      - uses: databricks/setup-cli@main
+
+      # Reads databricks.yml and creates or updates the job
+      - run: databricks bundle deploy --target prod
+        env:
+          # Your two secrets, so the CLI can log in
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
