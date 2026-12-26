@@ -1,0 +1,17 @@
+bundle:
+  name: vendor-lakehouse-pipeline
+
+resources:
+  jobs:
+    bronze_ingestion_job:
+      name: bronze_ingestion_job
+      tasks:
+        - task_key: bronze_ingestion_
+          notebook_task:
+            notebook_path: ./bronze/b
+      max_concurrent_runs: 1
+
+targets:
+  prod:
+    mode: production
+    default: true
