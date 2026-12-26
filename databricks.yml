@@ -15,3 +15,6 @@ targets:
   prod:
     mode: production
     default: true
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    
