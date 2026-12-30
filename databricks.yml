@@ -3,13 +3,47 @@ bundle:
 
 resources:
   jobs:
-    bronze_ingestion_job:
-      name: bronze_ingestion_job
+    vendor_lakehouse_job:
+      name: vendor_lakehouse_job
+      max_concurrent_runs: 1
+      email_notifications:
+        on_failure:
+          - suresh.s.shiva@gmail.com
       tasks:
-        - task_key: bronze_ingestion_
+        - task_key: bronze_ingestion
           notebook_task:
             notebook_path: ./bronze/bronze_ingestion.ipynb
-      max_concurrent_runs: 1
+          max_retries: 1
+
+        - task_key: silver_customers
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./silver/silver_customers.ipynb
+          max_retries: 1
+
+        - task_key: silver_orders
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./silver/silver_orders.ipynb
+          max_retries: 1
+
+        - task_key: silver_prices
+          depends_on:
+            - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./silver/silver_prices.ipynb
+          max_retries: 1
+
+        - task_key: gold
+          depends_on:
+            - task_key: silver_customers
+            - task_key: silver_orders
+            - task_key: silver_prices
+          notebook_task:
+            notebook_path: ./gold/gold_daily_revenue.ipynb
+          max_retries: 1
 
 targets:
   prod:
@@ -17,4 +51,3 @@ targets:
     default: true
     workspace:
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
-    
