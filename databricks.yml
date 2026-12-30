@@ -6,6 +6,10 @@ resources:
     vendor_lakehouse_job:
       name: vendor_lakehouse_job
       max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: "Asia/Kolkata"
+        pause_status: PAUSED
       email_notifications:
         on_failure:
           - suresh.s.shiva@gmail.com
